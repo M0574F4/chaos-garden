@@ -212,6 +212,67 @@ input[type="range"] {
   gap: 8px;
 }
 
+.preset-grid,
+.matrix-control-grid,
+.vector-control-row,
+.toggle-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.preset-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.matrix-control-grid,
+.vector-control-row,
+.toggle-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.matrix-control-grid label,
+.vector-control-row label {
+  display: grid;
+  gap: 5px;
+}
+
+.matrix-control-grid span,
+.vector-control-row span {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.toggle-pill {
+  display: flex;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #f8faf6;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 850;
+}
+
+.toggle-pill input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--green);
+  flex: 0 0 auto;
+}
+
+.toggle-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 button {
   min-height: 42px;
   border: 1px solid var(--line-strong);
@@ -225,6 +286,12 @@ button {
 button:hover {
   border-color: #8ea19a;
   background: #f5f7f2;
+}
+
+.mini-button {
+  min-height: 38px;
+  padding: 0 8px;
+  font-size: 0.82rem;
 }
 
 .primary-button {
@@ -320,6 +387,10 @@ canvas {
     grid-column: 1 / -1;
   }
 
+  .preset-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .canvas-shell {
     height: min(68vh, 720px);
     min-height: 500px;
@@ -339,6 +410,10 @@ canvas {
 
   .button-row {
     grid-template-columns: 1fr;
+  }
+
+  .preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .metric {
