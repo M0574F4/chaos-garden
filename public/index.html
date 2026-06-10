@@ -7,91 +7,49 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar" aria-label="Application header">
-        <div>
-          <p class="eyebrow">Chaos Garden</p>
-          <h1>Law of Large Numbers</h1>
+    <main class="garden-shell">
+      <header class="garden-header" aria-label="Application header">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Chaos Garden</p>
+            <h1 id="visualizationTitle">Galton Board</h1>
+          </div>
         </div>
-        <label class="select-control">
+
+        <label class="picker">
           <span>Visualization</span>
           <select id="visualizationSelect" aria-label="Visualization">
-            <option value="lln">Law of Large Numbers</option>
-            <option value="walk" disabled>Random Walk</option>
-            <option value="falling" disabled>Falling Objects</option>
+            <option value="galton-board">Galton Board</option>
+            <option value="law-large-numbers" disabled>Law of Large Numbers</option>
+            <option value="random-walk" disabled>Random Walk</option>
+            <option value="falling-bodies" disabled>Falling Bodies</option>
           </select>
         </label>
       </header>
 
-      <section class="workspace" aria-label="Law of Large Numbers simulator">
-        <aside class="control-panel" aria-label="Simulation controls">
-          <div class="control-row">
-            <label for="seedInput">Seed</label>
-            <input id="seedInput" type="text" autocomplete="off" value="garden-001" />
+      <section class="studio" aria-label="Visualization studio">
+        <aside class="side-panel" aria-label="Visualization controls">
+          <div class="panel-heading">
+            <p id="visualizationKicker">Seeded cascade</p>
+            <h2 id="visualizationName">Galton Board</h2>
           </div>
-
-          <div class="control-row">
-            <div class="range-label">
-              <label for="probabilityInput">Success chance</label>
-              <output id="probabilityValue" for="probabilityInput">0.50</output>
-            </div>
-            <input id="probabilityInput" type="range" min="0.05" max="0.95" step="0.01" value="0.5" />
-          </div>
-
-          <div class="control-row">
-            <div class="range-label">
-              <label for="trialInput">Trials</label>
-              <output id="trialValue" for="trialInput">5000</output>
-            </div>
-            <input id="trialInput" type="range" min="100" max="20000" step="100" value="5000" />
-          </div>
-
-          <div class="control-row">
-            <div class="range-label">
-              <label for="speedInput">Speed</label>
-              <output id="speedValue" for="speedInput">120</output>
-            </div>
-            <input id="speedInput" type="range" min="20" max="600" step="20" value="120" />
-          </div>
-
-          <div class="button-row" aria-label="Simulation actions">
-            <button id="playButton" class="primary-button" type="button">Start</button>
-            <button id="stepButton" type="button">Step</button>
-            <button id="resetButton" type="button">Reset</button>
-          </div>
+          <div id="controlMount" class="control-stack"></div>
         </aside>
 
-        <section class="visual-panel" aria-label="Simulation output">
-          <div class="metrics" aria-label="Simulation metrics">
-            <div>
-              <span>Samples</span>
-              <strong id="sampleCount">0</strong>
-            </div>
-            <div>
-              <span>Mean</span>
-              <strong id="meanValue">0.000</strong>
-            </div>
-            <div>
-              <span>Target</span>
-              <strong id="targetValue">0.500</strong>
-            </div>
-            <div>
-              <span>Error</span>
-              <strong id="errorValue">0.000</strong>
-            </div>
-          </div>
-
-          <div class="canvas-wrap">
-            <canvas id="llnCanvas" aria-label="Running sample mean chart"></canvas>
-          </div>
-
-          <div class="sample-strip" aria-label="Recent samples">
-            <div id="sampleDots" class="sample-dots"></div>
+        <section class="stage-panel" aria-label="Visualization canvas">
+          <div id="metricMount" class="metric-grid"></div>
+          <div class="canvas-shell">
+            <canvas id="stageCanvas" aria-label="Active visualization"></canvas>
           </div>
         </section>
       </section>
     </main>
 
-    <script src="./app.js" defer></script>
+    <script src="./js/core/namespace.js" defer></script>
+    <script src="./js/core/seeded-rng.js" defer></script>
+    <script src="./js/core/canvas-stage.js" defer></script>
+    <script src="./js/visualizations/galton-board.js" defer></script>
+    <script src="./js/app.js" defer></script>
   </body>
 </html>
